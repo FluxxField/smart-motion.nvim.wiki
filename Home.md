@@ -6,7 +6,7 @@ Below is a high-level summary of what each document covers and how it fits into 
 
 ---
 
-## 📦 registering.md
+## 📦 Registering
 
 Learn how to register your own motions and presets.
 
@@ -20,7 +20,7 @@ Covers:
 
 ---
 
-## ⚙️ presets.md
+## ⚙️ Presets
 
 A guide to the built-in presets and how to use or customize them.
 
@@ -29,11 +29,11 @@ Covers:
 - Enabling or excluding mappings
 - Linking to the Presets Reference
 
-➡️ View [presets.md](presets.md)
+➡️ View [Presets](https://github.com/FluxxField/smart-motion.nvim/wiki/Presets)
 
 ---
 
-## 🧱 collectors.md
+## 🧱 Collectors
 
 Collectors define the search range for your motion targets.
 
@@ -42,11 +42,11 @@ Covers:
 - Built-in collector options like lines
 - Future ideas (e.g., multi-buffer collection)
 
-➡️ View [collectors.md](collectors.md)
+➡️ View [Collectors](https://github.com/FluxxField/smart-motion.nvim/wiki/Collectors)
 
 ---
 
-## 🔎 extractors.md
+## 🔎 Extractors
 
 Extractors determine what kind of target you’re looking for.
 
@@ -54,11 +54,20 @@ Covers:
 - Built-in extractors like words, chars, text_search
 - Example use cases
 
-➡️ View [extractors.md](extractors.md)
+➡️ View [Extractors](https://github.com/FluxxField/smart-motion.nvim/wiki/Extractors)
 
 ---
 
-## 🧹 filters.md
+## Modifiers
+
+Modifiers let you modify, or add to the metadata provided by the extractors. This gives you the ability to do all kinds of amazing things like:
+- Calculate weights for targets.
+
+➡️ View [Modifiers](https://github.com/FluxxField/smart-motion.nvim/wiki/Modifiers)
+
+---
+
+## 🧹 Filters
 
 Filters narrow down the targets returned by extractors.
 
@@ -67,11 +76,11 @@ Covers:
 - Built-ins like default and filter_visible_lines
 - Future support for direction-based filtering (e.g., AFTER_CURSOR)
 
-➡️ View [filters.md](filters.md)
+➡️ View [Filters](https://github.com/FluxxField/smart-motion.nvim/wiki/Filters)
 
 ---
 
-## 🎨 visualizers.md
+## 🎨 Visualizers
 
 Visualizers control how targets appear in the UI.
 
@@ -80,11 +89,11 @@ Covers:
 - Smart dimming behavior
 - Customization options
 
-➡️ View [visualizers.md](visualizers.md)
+➡️ View [Visualizers](https://github.com/FluxxField/smart-motion.nvim/wiki/Visualizers)
 
 ---
 
-## 🧠 actions.md
+## 🧠 Actions
 
 Actions define what happens when a user selects a target.
 
@@ -93,24 +102,11 @@ Covers:
 - Using merge() to combine actions
 - Creating custom actions
 
-➡️ View [actions.md](actions.md)
+➡️ View [Actions](https://github.com/FluxxField/smart-motion.nvim/wiki/Actions)
 
 ---
 
-## 🧪 pipeline_wrappers.md
-
-Pipeline wrappers add runtime behavior like live search.
-
-Covers:
-- The difference between default, live_search, and text_search
-- When and why to use each
-- How wrappers control user interaction and reactivity
-
-➡️ View [pipeline_wrappers.md](pipeline_wrappers.md)
-
----
-
-## ✨ custom_motion.md
+## ✨ Custom Motions
 
 Step-by-step guide to building a custom motion from scratch.
 
@@ -119,11 +115,11 @@ Covers:
 - Optional filters and wrappers
 - Registering it all together
 
-➡️ View [custom_motion.md](custom_motion.md)
+➡️ View [Custom Motions](https://github.com/FluxxField/smart-motion.nvim/wiki/Custom Motions)
 
 ---
 
-## 🚀 advanced.md
+## 🚀 Advanced
 
 Explore deeper features like flow state and motion chaining.
 
@@ -132,11 +128,11 @@ Covers:
 - Multi-target actions
 - History and chaining logic
 
-➡️ View [advanced.md](advanced.md)
+➡️ View [Advanced](https://github.com/FluxxField/smart-motion.nvim/wiki/Advanced)
 
 ---
 
-## ⚙️ config.md
+## ⚙️ Config
 
 Describes the options available in setup({}).
 
@@ -144,11 +140,11 @@ Covers:
 - Global config like keys, highlight, presets
 - How to override highlight groups or provide custom colors
 
-➡️ View [config.md](config.md)
+➡️ View [Config](https://github.com/FluxxField/smart-motion.nvim/wiki/Config)
 
 ---
 
-## 🐞 debugging.md
+## 🐞 Debugging
 
 Tips for testing and debugging your custom motions.
 
@@ -157,7 +153,7 @@ Covers:
 - Logging with core.log
 - Inspecting motion state manually
 
-➡️ View [debugging.md](debugging.md)
+➡️ View [Debugging](https://github.com/FluxxField/smart-motion.nvim/wiki/Debugging)
 
 ---
 
