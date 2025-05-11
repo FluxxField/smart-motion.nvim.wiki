@@ -16,7 +16,7 @@ Covers:
 - infer behavior for supporting native-style operations (like dw, ciw)
 - Metadata and mapping options
 
-➡️ View [Registering](https://github.com/FluxxField/smart-motion.nvim/wiki)
+➡️ View [Registering](https://github.com/FluxxField/smart-motion.nvim/wiki/Registering)
 
 ---
 
