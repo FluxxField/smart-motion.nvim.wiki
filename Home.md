@@ -115,7 +115,7 @@ Covers:
 - Optional filters and wrappers
 - Registering it all together
 
-➡️ View [Custom Motions](https://github.com/FluxxField/smart-motion.nvim/wiki/Custom Motions)
+➡️ View [Custom Motions](https://github.com/FluxxField/smart-motion.nvim/wiki/Custom-Motions)
 
 ---
 
