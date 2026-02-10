@@ -4,7 +4,7 @@
 - [Home](Home)
 - [Why SmartMotion?](Why-SmartMotion)
 - [Quick Start](Quick-Start)
-- [Migrations](Migrations)
+- [Migration](Migration)
 
 **Using SmartMotion**
 - [Presets Guide](Presets)
