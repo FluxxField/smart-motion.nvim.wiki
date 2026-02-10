@@ -1,3 +1,5 @@
+# Quick Start
+
 Get SmartMotion running in 60 seconds.
 
 ---
@@ -74,14 +76,17 @@ Press `s` → type characters → labels appear on matches as you type → press
 ### 4. Jump to a Function
 Press `]]` → labels appear on all function definitions → press a label
 
-### 5. Delete an Argument
+### 5. Delete Around Function
+Press `daf` → labels appear on all functions → select one → entire function deleted
+
+### 6. Delete an Argument
 With cursor in a function call, press `daa` → labels appear on arguments → select one → argument deleted (including comma)
 
 ---
 
 ## What You Just Got
 
-With all presets enabled, you have **57+ keybindings**:
+With all presets enabled, you have **140+ keybindings**:
 
 | Preset | Keys |
 |--------|------|
@@ -92,12 +97,12 @@ With all presets enabled, you have **57+ keybindings**:
 | **yank** | `y` `yt` `yT` `ryw` `ryl` |
 | **change** | `c` `ct` `cT` |
 | **paste** | `p` `P` |
-| **treesitter** | `]]` `[[` `]c` `[c` `]b` `[b` `daa` `caa` `yaa` `dfn` `cfn` `yfn` `saa` `gS` `R` |
+| **treesitter** | `]]` `[[` `]c` `[c` `]b` `[b` `af` `if` `ac` `ic` `aa` `ia` `fn` `saa` `gS` `R` |
 | **diagnostics** | `]d` `[d` `]e` `[e` |
 | **git** | `]g` `[g` |
 | **quickfix** | `]q` `[q` `]l` `[l` |
 | **marks** | `g'` `gm` |
-| **misc** | `.` `gmd` `gmy` |
+| **misc** | `.` `g.` `g0` `g1`-`g9` `gp` `gp1`-`gp9` `gP` `gA`-`gZ` `gmd` `gmy` |
 
 → See **[Presets Guide](Presets.md)** for detailed explanations of each.
 
@@ -184,13 +189,13 @@ opts = {
 You're ready to use SmartMotion. Here's where to go next:
 
 ### Learn the Keybindings
-→ **[Presets Guide](Presets.md)** — Every preset explained with examples
+→ **[Presets Guide](Presets)**: Every preset explained with examples
 
 ### Understand the Power
-→ **[Advanced Features](Advanced-Features.md)** — Flow state, multi-window, operator-pending mode
+→ **[Advanced Features](Advanced-Features)**: Flow state, multi-window, operator-pending mode
 
 ### Build Your Own
-→ **[Build Your Own Motions](Building-Custom-Motions.md)** — Create custom motions in minutes
+→ **[Build Your Own Motions](Building-Custom-Motions)**: Create custom motions in minutes
 
 ### Configure Everything
-→ **[Configuration](Configuration.md)** — All options explained
+→ **[Configuration](Configuration)**: All options explained
