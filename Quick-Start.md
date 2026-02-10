@@ -1,5 +1,3 @@
-# Quick Start
-
 Get SmartMotion running in 60 seconds.
 
 ---
