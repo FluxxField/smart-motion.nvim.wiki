@@ -577,8 +577,8 @@ Motions marked with **Multi-window: Yes** show labels across all visible (non-fl
 
 ## Next Steps
 
-→ **[Advanced Features](Advanced-Features.md)**: Flow state, operator-pending details, more
+→ **[Advanced Features](Advanced-Features)**: Flow state, operator-pending details, more
 
-→ **[Build Your Own Motions](Building-Custom-Motions.md)**: Create custom motions
+→ **[Build Your Own Motions](Building-Custom-Motions)**: Create custom motions
 
-→ **[Configuration](Configuration.md)**: All settings explained
+→ **[Configuration](Configuration)**: All settings explained
