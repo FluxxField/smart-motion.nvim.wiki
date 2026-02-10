@@ -154,22 +154,23 @@ The possibilities are endless because **you control every stage**.
 ## Documentation
 
 ### Getting Started
-- **[Quick Start](Quick-Start.md)**: Install and configure in 60 seconds
-- **[Why SmartMotion?](Why-SmartMotion.md)**: Philosophy and comparison with alternatives
-- **[Migration Guide](Migration.md)**: Coming from flash, leap, hop, or mini.jump
+- **[Quick Start](Quick-Start)**: Install and configure in 60 seconds
+- **[Why SmartMotion?](Why-SmartMotion)**: Philosophy and comparison with alternatives
+- **[Migration Guide](Migration)**: Coming from flash, leap, hop, or mini.jump
 
 ### Using SmartMotion
-- **[Presets Guide](Presets.md)**: All 13 presets and 140+ keybindings
-- **[Advanced Features](Advanced-Features.md)**: Flow state, multi-window, operator-pending mode
+- **[Presets Guide](Presets)**: All 13 presets and 140+ keybindings
+- **[Advanced Features](Advanced-Features)**: Flow state, multi-window, operator-pending mode
 
 ### Building Your Own
-- **[Build Your Own Motions](Building-Custom-Motions.md)**: Create custom motions in minutes
-- **[Pipeline Architecture](Pipeline-Architecture.md)**: Deep dive into collectors, extractors, filters, and more
+- **[Build Your Own Motions](Building-Custom-Motions)**: Create custom motions in minutes
+- **[Pipeline Architecture](Pipeline-Architecture)**: Deep dive into collectors, extractors, filters, and more
 
 ### Reference
-- **[Configuration](Configuration.md)**: All options explained
-- **[API Reference](API-Reference.md)**: Complete module and motion_state reference
-- **[Debugging](Debugging.md)**: Tips for troubleshooting
+- **[Configuration](Configuration)**: All options explained
+- **[Migration](Migration)**: Migration guide from other motion plugins
+- **[API Reference](API-Reference)**: Complete module and motion_state reference
+- **[Debugging](Debugging)**: Tips for troubleshooting
 
 ---
 
