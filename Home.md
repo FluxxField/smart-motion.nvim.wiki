@@ -162,13 +162,16 @@ The possibilities are endless because **you control every stage**.
 - **[Presets Guide](Presets)**: All 13 presets and 140+ keybindings
 - **[Advanced Features](Advanced-Features)**: Flow state, multi-window, operator-pending mode
 
+### Customizing
+- **[Recipes](Recipes)**: Practical examples for customizing built-in motions
+- **[Advanced Recipes](Advanced-Recipes)**: Treesitter motions, text objects, composable operators
+
 ### Building Your Own
 - **[Build Your Own Motions](Building-Custom-Motions)**: Create custom motions in minutes
 - **[Pipeline Architecture](Pipeline-Architecture)**: Deep dive into collectors, extractors, filters, and more
 
 ### Reference
 - **[Configuration](Configuration)**: All options explained
-- **[Migration](Migration)**: Migration guide from other motion plugins
 - **[API Reference](API-Reference)**: Complete module and motion_state reference
 - **[Debugging](Debugging)**: Tips for troubleshooting
 
