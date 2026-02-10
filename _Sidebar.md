@@ -15,6 +15,7 @@
 
 **Reference**
 - [Configuration](Configuration)
+- [Migration](Migration)
 - [API Reference](API-Reference)
 - [Debugging](Debugging)
 
