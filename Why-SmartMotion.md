@@ -309,10 +309,10 @@ SmartMotion shines when you want **power and extensibility**: composable operato
 
 ## Ready to Try It?
 
-→ **[Quick Start](Quick-Start.md)**: Get running in 60 seconds
+→ **[Quick Start](Quick-Start)**: Get running in 60 seconds
 
-→ **[Migration Guide](Migration.md)**: Switching from flash, leap, hop, or mini.jump
+→ **[Migration Guide](Migration)**: Switching from flash, leap, hop, or mini.jump
 
-→ **[Presets Guide](Presets.md)**: See all 140+ built-in keybindings
+→ **[Presets Guide](Presets)**: See all 140+ built-in keybindings
 
-→ **[Build Your Own](Building-Custom-Motions.md)**: Create your first custom motion
+→ **[Build Your Own](Building-Custom-Motions)**: Create your first custom motion 
