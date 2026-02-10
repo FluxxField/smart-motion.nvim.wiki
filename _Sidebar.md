@@ -4,10 +4,15 @@
 - [Home](Home)
 - [Why SmartMotion?](Why-SmartMotion)
 - [Quick Start](Quick-Start)
+- [Migrations](Migrations)
 
 **Using SmartMotion**
 - [Presets Guide](Presets)
 - [Advanced Features](Advanced-Features)
+
+**Customizing**
+- [Recipes](Recipes)
+- [Advanced Recipes](Advanced-Recipes)
 
 **Building Your Own**
 - [Custom Motions](Building-Custom-Motions)
@@ -15,7 +20,6 @@
 
 **Reference**
 - [Configuration](Configuration)
-- [Migration](Migration)
 - [API Reference](API-Reference)
 - [Debugging](Debugging)
 
