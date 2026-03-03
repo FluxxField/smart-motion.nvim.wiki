@@ -1,5 +1,3 @@
-# API Reference
-
 Complete reference for SmartMotion modules and data structures.
 
 ---
