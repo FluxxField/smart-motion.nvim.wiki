@@ -629,8 +629,8 @@ This enables:
 
 ## Next Steps
 
-→ **[Building Custom Motions](Building-Custom-Motions)**: Practical examples
+→ **[Building Custom Motions](Building-Custom-Motions.md)**: Practical examples
 
-→ **[API Reference](API-Reference)**: Complete reference
+→ **[API Reference](API-Reference.md)**: Complete reference
 
-→ **[Debugging](Debugging)**: Troubleshooting
+→ **[Debugging](Debugging.md)**: Troubleshooting
