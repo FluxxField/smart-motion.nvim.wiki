@@ -177,6 +177,18 @@ opts = {
 
   -- Dim non-target text
   disable_dim_background = false,
+
+  -- Open folds at target position after jumping
+  open_folds_on_jump = true,
+
+  -- Save position to jumplist before jumping (j/k excluded to match native vim)
+  save_to_jumplist = true,
+
+  -- Search auto-proceed timeout (ms)
+  search_timeout_ms = 500,
+
+  -- Yank highlight flash duration (ms)
+  yank_highlight_duration = 150,
 }
 ```
 
@@ -187,13 +199,13 @@ opts = {
 You're ready to use SmartMotion. Here's where to go next:
 
 ### Learn the Keybindings
-→ **[Presets Guide](Presets)**: Every preset explained with examples
+→ **[Presets Guide](Presets.md)**: Every preset explained with examples
 
 ### Understand the Power
-→ **[Advanced Features](Advanced-Features)**: Flow state, multi-window, operator-pending mode
+→ **[Advanced Features](Advanced-Features.md)**: Flow state, multi-window, operator-pending mode
 
 ### Build Your Own
-→ **[Build Your Own Motions](Building-Custom-Motions)**: Create custom motions in minutes
+→ **[Build Your Own Motions](Building-Custom-Motions.md)**: Create custom motions in minutes
 
 ### Configure Everything
-→ **[Configuration](Configuration)**: All options explained
+→ **[Configuration](Configuration.md)**: All options explained
