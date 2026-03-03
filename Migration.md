@@ -1,5 +1,3 @@
-# Migration Guide
-
 Coming from another motion plugin? This guide maps familiar keybindings to their SmartMotion equivalents and highlights what's new.
 
 ---
