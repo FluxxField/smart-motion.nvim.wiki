@@ -140,7 +140,7 @@ require("smart-motion").register_motion("<leader>t", {
 })
 ```
 
-**How it works:** The `words` extractor uses the custom `word_pattern` regex instead of the default word boundary pattern. It matches only TODO-style comment tags. The `lines` collector feeds all visible buffer lines, and `multi_window = true` searches across every open split.
+**How it works:** The `words` extractor uses the custom `word_pattern` regex instead of the default (`\k\+\|\%(\k\@!\S\)\+` — keyword sequences or punctuation sequences). It matches only TODO-style comment tags. The `lines` collector feeds all visible buffer lines, and `multi_window = true` searches across every open split.
 
 ### Jump to Only Errors
 
@@ -429,10 +429,10 @@ action = merge({ "jump", "yank", "center" })
 
 ## Next Steps
 
--> **[Recipes](Recipes)**: Pipeline basics, filter swaps, and preset overrides
+-> **[Recipes](Recipes.md)**: Pipeline basics, filter swaps, and preset overrides
 
--> **[Building Custom Motions](Building-Custom-Motions)**: Register your own pipeline stages from scratch
+-> **[Building Custom Motions](Building-Custom-Motions.md)**: Register your own pipeline stages from scratch
 
--> **[Pipeline Architecture](Pipeline-Architecture)**: Deep dive into how each pipeline stage works internally
+-> **[Pipeline Architecture](Pipeline-Architecture.md)**: Deep dive into how each pipeline stage works internally
 
--> **[API Reference](API-Reference)**: Complete reference for all registries, modules, and motion_state fields
+-> **[API Reference](API-Reference.md)**: Complete reference for all registries, modules, and motion_state fields
