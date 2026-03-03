@@ -44,6 +44,32 @@ Complete guide to configuring SmartMotion.
 
   -- How count prefix interacts with motions (j/k), "target" or "native"
   count_behavior = "target",
+
+  -- Open folds at target position after jumping
+  open_folds_on_jump = true,
+
+  -- Save position to jumplist before jumping
+  save_to_jumplist = true,
+
+  -- Maximum number of pin slots
+  max_pins = 9,
+
+  -- Search timeout: auto-proceed to label selection after typing (ms)
+  search_timeout_ms = 500,
+
+  -- Search idle timeout: exit search if no input typed (ms)
+  search_idle_timeout_ms = 2000,
+
+  -- Yank highlight flash duration (ms)
+  yank_highlight_duration = 150,
+
+  -- Prune history entries older than this many days
+  history_max_age_days = 30,
+
+  -- Key-action map for label selection (press key to trigger action)
+  selection_keys = {
+    ["<CR>"] = "select_first",       -- Enter selects the first target
+  },
 }
 ```
 
@@ -147,6 +173,31 @@ Map manually later:
 ```lua
 require("smart-motion").map_motion("w")
 ```
+
+### Per-Motion Label Customization
+
+Control which characters are used as labels for specific motions:
+
+```lua
+presets = {
+  lines = {
+    -- exclude j and k from labels so they don't interfere with line motions
+    j = { exclude_keys = "jk" },
+    k = { exclude_keys = "jk" },
+  },
+  words = {
+    -- use only these characters as labels for w
+    w = { keys = "fdsarewq" },
+  },
+}
+```
+
+| Option | Type | Description |
+|--------|------|-------------|
+| `keys` | string | Replace the label pool entirely — only these characters will be used |
+| `exclude_keys` | string | Remove specific characters from the default label pool (case-insensitive) |
+
+Both options compose with existing label filters (motion key exclusion, search conflict avoidance). If both are set, `keys` defines the base pool and `exclude_keys` filters from it.
 
 See **[Presets Guide](Presets.md)** for complete preset documentation.
 
@@ -297,6 +348,87 @@ disable_dim_background = true   -- dimming disabled
 
 ---
 
+## Fold Handling
+
+Control whether folds are opened when jumping to a target:
+
+```lua
+open_folds_on_jump = true   -- open folds at target (default)
+open_folds_on_jump = false  -- keep folds closed
+```
+
+When enabled, SmartMotion runs `zv` after every jump to reveal the target line. This applies to all jump actions including pipeline jumps, history navigation, and pin jumps.
+
+Disable this if you prefer folds to stay closed and want to open them manually.
+
+---
+
+## Jumplist
+
+Control whether SmartMotion saves the current position to the jumplist before jumping:
+
+```lua
+save_to_jumplist = true   -- save to jumplist (default)
+save_to_jumplist = false  -- don't save to jumplist
+```
+
+When enabled, `m'` is set before every jump so `<C-o>` takes you back. This applies to all jump actions including pipeline jumps, history navigation, and pin jumps.
+
+> **Note:** `j`/`k` line motions never save to the jumplist, matching native vim behavior where simple line movements don't appear in `<C-o>`/`<C-i>` history. This applies to both standalone `j`/`k` and composed forms like `dj`/`dk`.
+
+Disable this if you don't want SmartMotion populating your jumplist, especially for frequent short hops.
+
+---
+
+## Pins
+
+Configure the maximum number of pin slots:
+
+```lua
+max_pins = 9   -- default (labels 1-9)
+max_pins = 20  -- more pin slots
+```
+
+Controls how many positions can be pinned via `gp`. Pin labels in the history browser use number keys (1-9 by default), so values above 9 will use letter labels for the extra slots.
+
+---
+
+## Search Timeouts
+
+Tune how long search modes wait before auto-proceeding or exiting:
+
+```lua
+search_timeout_ms = 500       -- default: auto-proceed to labels after typing
+search_idle_timeout_ms = 2000 -- default: exit search if nothing typed
+```
+
+**`search_timeout_ms`**: After you type in a search motion (`s`, `S`, `R`), this is how long SmartMotion waits before automatically proceeding to label selection. Lower values feel snappier; higher values give more time to refine your search.
+
+**`search_idle_timeout_ms`**: If you trigger a search motion but don't type anything, SmartMotion exits after this timeout. Set higher if you need more thinking time.
+
+```lua
+search_timeout_ms = 300       -- fast typist, proceed quickly
+search_timeout_ms = 800       -- slower, more time to type
+
+search_idle_timeout_ms = 5000 -- very patient idle timeout
+```
+
+---
+
+## Yank Highlight
+
+Control how long the yank flash is shown after yanking with SmartMotion operators:
+
+```lua
+yank_highlight_duration = 150  -- default (ms)
+yank_highlight_duration = 300  -- longer flash
+yank_highlight_duration = 0    -- disable yank highlight
+```
+
+This is the SmartMotion equivalent of Neovim's `vim.hl.on_yank()` duration. Applies to `y` operator actions and treesitter search yanks.
+
+---
+
 ## History
 
 Configure motion history size:
@@ -307,9 +439,108 @@ history_max_size = 50  -- keep more history
 history_max_size = 0   -- effectively disables persistence
 ```
 
-Controls how many entries are stored for both `.` (repeat) and `g.` (history browser). History persists across Neovim sessions, stored per-project in `~/.local/share/nvim/smart-motion/history/`. Entries older than 30 days or pointing to deleted files are automatically pruned.
+Controls how many entries are stored for both `.` (repeat) and `g.` (history browser). History persists across Neovim sessions, stored per-project in `~/.local/share/nvim/smart-motion/history/`. Entries pointing to deleted files are automatically pruned.
+
+Configure how long history entries are retained:
+
+```lua
+history_max_age_days = 30  -- default
+history_max_age_days = 90  -- keep entries longer
+history_max_age_days = 7   -- aggressive pruning
+```
+
+Entries older than this are discarded when history is loaded at startup and during disk merges.
 
 See **[Advanced Features: Motion History](Advanced-Features.md#motion-history)** for full details.
+
+---
+
+## Selection Keys
+
+Configure special keys that trigger actions during label selection. Only `<CR>` → `select_first` is enabled by default:
+
+```lua
+selection_keys = {
+    ["<CR>"] = "select_first",
+}
+```
+
+**How it works:**
+1. A motion triggers and labels appear
+2. Instead of pressing a label, press a configured key
+3. The corresponding handler runs
+
+### Built-in Handlers
+
+| Handler Name | Suggested Key | Return | Description |
+|---|---|---|---|
+| `select_first` | `<CR>` | exits | Selects the first (closest) target |
+| `select_last` | `<S-CR>` | exits | Selects the last (furthest) target |
+| `toggle_hint_position` | `<M-h>` | stays | Toggles hint labels between start/end of targets |
+| `toggle_direction` | `<M-d>` | re-runs | Flips search direction (forward/backward) |
+| `toggle_multi_window` | `<M-w>` | re-runs | Toggles single/multi-window target collection |
+| `expand_search_scope` | `<M-e>` | re-runs | Doubles the search scope (max_lines) |
+
+Enable the ones you want by adding them to your config. Remap to any key you prefer:
+
+```lua
+selection_keys = {
+    ["<CR>"]   = "select_first",
+    ["<S-CR>"] = "select_last",
+    ["<M-h>"]  = "toggle_hint_position",
+    ["<M-d>"]  = "toggle_direction",
+    ["<M-w>"]  = "toggle_multi_window",
+    ["<M-e>"]  = "expand_search_scope",
+}
+```
+
+### Examples
+
+```
+fa<CR>      jump to the first "a" (same as vanilla f)
+sa<CR>      jump to the first "a" match
+dw<CR>      delete to the first word target
+w<M-h>      toggle hints to end-of-word, then pick a label
+w<M-d>      flip to backward words, then pick a label
+s<M-w>      toggle multi-window search, then pick a label
+w<M-e>      double the search scope, then pick a label
+```
+
+### Handler Return Values
+
+Handlers return a value that controls the selection flow:
+
+- **`true`** — accept the selection and exit (like `select_first`, `select_last`)
+- **`false`** — stay in the selection loop and wait for the next keypress (like `toggle_hint_position`)
+- **`"rerun"`** — re-run the full pipeline with modified state, then return to selection (like `toggle_direction`, `toggle_multi_window`, `expand_search_scope`)
+
+### Disable
+
+```lua
+selection_keys = false
+```
+
+### Custom Handlers
+
+Selection handlers are registered modules, just like collectors, extractors, and actions:
+
+```lua
+require("smart-motion").selection_handlers.register("my_handler", {
+    run = function(ctx, cfg, motion_state)
+        -- Modify motion_state, re-render hints, etc.
+        -- Return true to exit selection, false to stay
+        return true
+    end,
+})
+
+-- Then reference it in config:
+selection_keys = {
+    ["<CR>"] = "select_first",
+    ["<Tab>"] = "my_handler",
+}
+```
+
+Keys are normalized via Vim's key notation, so `<CR>`, `<Tab>`, `<M-h>` all work.
 
 ---
 
@@ -365,6 +596,27 @@ See **[Advanced Features: Motion History](Advanced-Features.md#motion-history)**
 
     -- Disable native search labels
     native_search = false,
+
+    -- Keep folds closed when jumping
+    open_folds_on_jump = false,
+
+    -- Don't pollute jumplist with SmartMotion jumps
+    save_to_jumplist = false,
+
+    -- More pin slots
+    max_pins = 20,
+
+    -- Faster search auto-proceed
+    search_timeout_ms = 300,
+
+    -- Longer yank flash
+    yank_highlight_duration = 300,
+
+    -- Keep history for 90 days
+    history_max_age_days = 90,
+
+    -- Disable select-first-target (prefer explicit label selection)
+    -- selection_keys = false,
   },
 }
 ```
@@ -412,8 +664,8 @@ For more control, use a config function:
 
 ## Next Steps
 
-→ **[Presets Guide](Presets)**: All presets explained
+→ **[Presets Guide](Presets.md)**: All presets explained
 
-→ **[Building Custom Motions](Building-Custom-Motions)**: Create your own
+→ **[Building Custom Motions](Building-Custom-Motions.md)**: Create your own
 
-→ **[Advanced Features](Advanced-Features)**: Flow state, multi-window, more
+→ **[Advanced Features](Advanced-Features.md)**: Flow state, multi-window, more
