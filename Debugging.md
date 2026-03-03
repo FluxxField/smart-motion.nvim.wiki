@@ -339,8 +339,8 @@ nvim -u test_config.lua somefile.lua
 
 ## Next Steps
 
-→ **[Configuration](Configuration)**: All options
+→ **[Configuration](Configuration.md)**: All options
 
-→ **[API Reference](API-Reference)**: Complete reference
+→ **[API Reference](API-Reference.md)**: Complete reference
 
-→ **[Building Custom Motions](Building-Custom-Motions)**: Create your own
+→ **[Building Custom Motions](Building-Custom-Motions.md)**: Create your own
