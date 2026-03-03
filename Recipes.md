@@ -1,5 +1,3 @@
-# Recipes & Cookbook
-
 Every motion in SmartMotion flows through the same pipeline:
 
 **Collector -> Extractor -> Filter -> Visualizer -> Action**
@@ -209,7 +207,7 @@ Extractors determine *what kind of targets* appear.
 
 | Name | What it finds |
 |------|---------------|
-| `words` | Word boundaries (respects `word_pattern` metadata) |
+| `words` | Word boundaries matching native vim `w` — keyword sequences and punctuation sequences (respects `word_pattern` metadata) |
 | `lines` | Line starts (non-blank lines) |
 | `text_search_1_char` | Matches after typing 1 character |
 | `text_search_2_char` | Matches after typing 2 characters (inclusive) |
@@ -417,7 +415,7 @@ presets = {
 }
 ```
 
-**What changed:** The `motion_state.word_pattern` metadata tells the `words` extractor to use a custom regex. This pattern splits `camelCaseWord` into `camel`, `Case`, and `Word` as separate targets.
+**What changed:** The `motion_state.word_pattern` metadata tells the `words` extractor to use a custom regex instead of the default (`\k\+\|\%(\k\@!\S\)\+` — keyword sequences or punctuation sequences). This pattern splits `camelCaseWord` into `camel`, `Case`, and `Word` as separate targets.
 
 ### Bidirectional words
 
@@ -611,14 +609,43 @@ presets = {
 
 **What changed:** The `first_target` filter keeps only the single closest target, so the action executes immediately without showing labels. This turns a labeled motion into an instant one.
 
+### Customize label keys for a motion
+
+Replace the entire label pool for a specific motion:
+
+```lua
+presets = {
+    words = {
+        w = { keys = "fdsarewq" },
+    },
+}
+```
+
+**What changed:** Only the characters `f`, `d`, `s`, `a`, `r`, `e`, `w`, `q` will be used as labels when pressing `w`. All other label characters are ignored for this motion.
+
+### Exclude keys from labels
+
+Remove specific characters from labels to avoid accidental presses:
+
+```lua
+presets = {
+    lines = {
+        j = { exclude_keys = "jk" },
+        k = { exclude_keys = "jk" },
+    },
+}
+```
+
+**What changed:** The `j` and `k` characters are removed from the label pool for line motions. This prevents accidental selection when you intended to press `j`/`k` again but were slightly too slow. The exclusion is case-insensitive and composes with all other label filters.
+
 ---
 
 ## Next Steps
 
--> **[Advanced Recipes](Advanced-Recipes)**: Treesitter text objects, remote operations, multi-cursor, and more
+-> **[Advanced Recipes](Advanced-Recipes.md)**: Treesitter text objects, remote operations, multi-cursor, and more
 
--> **[Building Custom Motions](Building-Custom-Motions)**: Register your own pipeline stages from scratch
+-> **[Building Custom Motions](Building-Custom-Motions.md)**: Register your own pipeline stages from scratch
 
--> **[Pipeline Architecture](Pipeline-Architecture)**: Deep dive into how the pipeline works internally
+-> **[Pipeline Architecture](Pipeline-Architecture.md)**: Deep dive into how the pipeline works internally
 
--> **[API Reference](API-Reference)**: Complete reference for all registries, modules, and functions
+-> **[API Reference](API-Reference.md)**: Complete reference for all registries, modules, and functions
