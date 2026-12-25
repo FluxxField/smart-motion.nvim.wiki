@@ -9,6 +9,8 @@
 **Using SmartMotion**
 - [Presets Guide](Presets)
 - [Advanced Features](Advanced-Features)
+  - [Textobject System](Advanced-Features#textobject-system)
+  - [Surround Operations](Advanced-Features#surround-operations)
 
 **Customizing**
 - [Recipes](Recipes)
@@ -22,6 +24,9 @@
 - [Configuration](Configuration)
 - [API Reference](API-Reference)
 - [Debugging](Debugging)
+
+**Contributing**
+- [Testing](Testing)
 
 ---
 
